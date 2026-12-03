@@ -4,6 +4,7 @@
  */
 export const COUNTRY_COLORS = {
   Brazylia: '#8DB600',
+  Kostaryka: '#FFFFFF',
   Kolumbia: '#FFD200',
   Honduras: '#2C5AA0',
   Indie: '#FF8A3D',

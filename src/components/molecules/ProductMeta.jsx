@@ -30,15 +30,17 @@ export function ProductMeta({ coffee }) {
     let accentStyle;
     if (isBlend && countries.length > 1) {
         // Blend with comma-separated countries: vertical gradient
-        const color1 = coffee.themeColor || COUNTRY_COLORS[countries[0]] || DEFAULT_COUNTRY_COLOR;
-        const color2 = COUNTRY_COLORS[countries[1]] || DEFAULT_COUNTRY_COLOR;
+        // Kolory z krajów mają pierwszeństwo nad themeColor, żeby pasek odpowiadał
+        // krajom blendu (każdy kraj swój kolor). themeColor zostaje jako fallback.
+        const color1 = COUNTRY_COLORS[countries[0]] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
+        const color2 = COUNTRY_COLORS[countries[1]] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
         accentStyle = `linear-gradient(to bottom, ${color1}, ${color2})`;
     } else if (isBlend && coffee?.origin?.length > 1) {
         // Blend with multiple origin objects: vertical gradient
         const country1 = coffee.origin[0]?.country || '';
         const country2 = coffee.origin[1]?.country || '';
-        const color1 = coffee.themeColor || COUNTRY_COLORS[country1] || DEFAULT_COUNTRY_COLOR;
-        const color2 = COUNTRY_COLORS[country2] || DEFAULT_COUNTRY_COLOR;
+        const color1 = COUNTRY_COLORS[country1] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
+        const color2 = COUNTRY_COLORS[country2] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
         accentStyle = `linear-gradient(to bottom, ${color1}, ${color2})`;
     } else {
         // Single origin: solid color

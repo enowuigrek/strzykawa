@@ -33,8 +33,9 @@ export function CoffeeOverlay({ coffee, isOpen }) {
     let backgroundStyle;
     if (isBlend && countries.length > 1) {
         // Blend with comma-separated countries: horizontal gradient
-        const color1 = coffee.themeColor || COUNTRY_COLORS[countries[0]] || DEFAULT_COUNTRY_COLOR;
-        const color2 = COUNTRY_COLORS[countries[1]] || DEFAULT_COUNTRY_COLOR;
+        // Kolory z krajów mają pierwszeństwo nad themeColor (każdy kraj swój kolor).
+        const color1 = COUNTRY_COLORS[countries[0]] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
+        const color2 = COUNTRY_COLORS[countries[1]] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
 
         backgroundStyle = `
             linear-gradient(to top, rgba(0,0,0,0.08), transparent 40%, rgba(0,0,0,0.05)),
@@ -44,8 +45,8 @@ export function CoffeeOverlay({ coffee, isOpen }) {
         // Blend with multiple origin objects: horizontal gradient
         const country1 = coffee.origin[0]?.country || '';
         const country2 = coffee.origin[1]?.country || '';
-        const color1 = coffee.themeColor || COUNTRY_COLORS[country1] || DEFAULT_COUNTRY_COLOR;
-        const color2 = COUNTRY_COLORS[country2] || DEFAULT_COUNTRY_COLOR;
+        const color1 = COUNTRY_COLORS[country1] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
+        const color2 = COUNTRY_COLORS[country2] || coffee.themeColor || DEFAULT_COUNTRY_COLOR;
 
         backgroundStyle = `
             linear-gradient(to top, rgba(0,0,0,0.08), transparent 40%, rgba(0,0,0,0.05)),
