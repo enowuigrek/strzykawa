@@ -128,19 +128,21 @@ html, body {
 
 /* ===== ŚWIĄTECZNY MOTYW (śnieg + poświata na kaflu) ===== */
 
-/* UWAGA: translateY w px (nie %). Procenty liczą się od wysokości samego
-   płatka (~4px), więc element ledwo drgał. Kafel ma h-64 = 256px, więc
-   spadek -12px → 272px przechodzi przez całą kartę. */
+/* UWAGA: spadanie animujemy na `top` w % (względem wysokości RODZICA), a nie
+   translateY. translateY(%) liczy się od wysokości samego płatka (~4px), więc
+   element ledwo drgał. `top` w % dopasowuje się do dowolnego rozmiaru kontenera
+   — ten sam efekt działa i na małym kaflu (256px), i na dużej galerii na
+   stronie kawy. translateX/rotate zostają w transform. */
 @keyframes card-snow-fall {
-    0%   { transform: translateY(-12px) translateX(0); opacity: 0; }
+    0%   { top: -8%;  transform: translateX(0);   opacity: 0; }
     15%  { opacity: 1; }
-    100% { transform: translateY(272px) translateX(8px); opacity: 0.5; }
+    100% { top: 108%; transform: translateX(8px); opacity: 0.5; }
 }
 
 @keyframes card-confetti-fall {
-    0%   { transform: translateY(-12px) rotate(0deg); opacity: 0; }
+    0%   { top: -8%;  transform: rotate(0deg);   opacity: 0; }
     15%  { opacity: 1; }
-    100% { transform: translateY(272px) rotate(220deg); opacity: 0.6; }
+    100% { top: 108%; transform: rotate(220deg); opacity: 0.6; }
 }
 
 @keyframes festive-glow {
@@ -154,7 +156,7 @@ html, body {
     border-radius: 9999px;
     background: #ffffff;
     pointer-events: none;
-    will-change: transform, opacity;
+    will-change: top, transform, opacity;
     animation: card-snow-fall linear infinite;
 }
 
@@ -163,7 +165,7 @@ html, body {
     top: 0;
     border-radius: 1px;
     pointer-events: none;
-    will-change: transform, opacity;
+    will-change: top, transform, opacity;
     animation: card-confetti-fall linear infinite;
 }
 

@@ -10,6 +10,8 @@ import {
 import { PageLayout } from "../components/layout/PageLayout.jsx";
 import { ProductBreadcrumb } from '../components/molecules/ProductBreadcrumb';
 import { ProductGallery } from '../components/molecules/ProductGallery';
+import { FestiveLayer } from '../components/coffee/FestiveLayer';
+import { getCoffeeTheme } from '../constants/festive';
 import { ProductMeta } from '../components/molecules/ProductMeta';
 import { VariantSelector } from '../components/molecules/VariantSelector';
 import { QuantitySelector } from '../components/atoms/QuantitySelector';
@@ -230,6 +232,9 @@ export function CoffeeDetail() {
     const hasDiscount = compareAtPrice && compareAtPrice > price;
     const isAvailable = selectedVariant?.availableForSale ?? true;
 
+    // Motyw oprawy (śnieg/konfetti + poświata) — tylko gdy kawa dostępna
+    const theme = coffee.availableForSale === false ? null : getCoffeeTheme(coffee);
+
     // Build SEO data from product
     const seoDescription = coffee.description
         ? coffee.description.replace(/<[^>]+>/g, '').slice(0, 155)
@@ -308,12 +313,13 @@ export function CoffeeDetail() {
 
                 {/* Main Content Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
-                    {/* Left Column - Gallery */}
-                    <div>
+                    {/* Left Column - Gallery (relative: oprawa FestiveLayer nad galerią) */}
+                    <div className="relative">
                         <ProductGallery
                             images={coffee.images}
                             coffeeName={coffee.name}
                         />
+                        <FestiveLayer theme={theme} />
                     </div>
 
                     {/* Right Column - Product Info */}

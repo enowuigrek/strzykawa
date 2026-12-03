@@ -3,31 +3,8 @@ import { Link } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { CoffeeOverlay } from './CoffeeOverlay';
 import { getCoffeeTheme } from '../../constants/festive';
+import { FestiveLayer } from './FestiveLayer';
 import coffeePlaceholder from '../../assets/coffee-placeholder.jpg';
-
-// Świąteczne płatki śniegu na kaflu (lewy %, rozmiar px, czas trwania s, opóźnienie s)
-const CARD_SNOWFLAKES = [
-    { left: 8, size: 4, dur: 7, delay: 0 },
-    { left: 18, size: 3, dur: 9, delay: 1.8 },
-    { left: 30, size: 5, dur: 6.5, delay: 0.6 },
-    { left: 42, size: 3, dur: 8.5, delay: 2.4 },
-    { left: 55, size: 4, dur: 7.5, delay: 1.1 },
-    { left: 67, size: 3, dur: 9.5, delay: 3 },
-    { left: 78, size: 5, dur: 6.8, delay: 0.3 },
-    { left: 88, size: 3, dur: 8, delay: 2 },
-];
-
-// Urodzinowe konfetti na kaflu (kolory urodzinowe, rozmiar px, czas, opóźnienie)
-const CARD_CONFETTI = [
-    { left: 10, size: 6, dur: 6.5, delay: 0, color: '#F2A900' },
-    { left: 20, size: 5, dur: 8, delay: 1.4, color: '#E4405F' },
-    { left: 32, size: 7, dur: 6, delay: 0.5, color: '#4FB0C6' },
-    { left: 44, size: 5, dur: 7.8, delay: 2.1, color: '#ffffff' },
-    { left: 56, size: 6, dur: 6.8, delay: 0.9, color: '#8E7CC3' },
-    { left: 68, size: 5, dur: 8.4, delay: 2.6, color: '#F2A900' },
-    { left: 80, size: 7, dur: 6.2, delay: 0.3, color: '#E4405F' },
-    { left: 90, size: 5, dur: 7.4, delay: 1.7, color: '#4FB0C6' },
-];
 
 export function CoffeeCardMedia({ coffee, overlayOpen, onToggleOverlay }) {
 
@@ -61,47 +38,8 @@ export function CoffeeCardMedia({ coffee, overlayOpen, onToggleOverlay }) {
                 />
             </Link>
 
-            {/* Świąteczna oprawa: mroźna poświata + śnieg na kaflu (za plakietkami, nad zdjęciem) */}
-            {theme === 'festive' && (
-                <div className="absolute inset-0 z-[12] overflow-hidden pointer-events-none" aria-hidden="true">
-                    <div className="festive-glow absolute inset-0 ring-2 ring-sky-100/40 shadow-[inset_0_0_60px_18px_rgba(191,219,254,0.6)]" />
-                    {CARD_SNOWFLAKES.map((f, i) => (
-                        <span
-                            key={i}
-                            className="festive-snowflake"
-                            style={{
-                                left: `${f.left}%`,
-                                width: `${f.size}px`,
-                                height: `${f.size}px`,
-                                opacity: 0.85,
-                                animationDuration: `${f.dur}s`,
-                                animationDelay: `${f.delay}s`,
-                            }}
-                        />
-                    ))}
-                </div>
-            )}
-
-            {/* Urodzinowa oprawa: ciepła poświata + konfetti na kaflu */}
-            {theme === 'birthday' && (
-                <div className="absolute inset-0 z-[12] overflow-hidden pointer-events-none" aria-hidden="true">
-                    <div className="festive-glow absolute inset-0 ring-2 ring-amber-200/40 shadow-[inset_0_0_50px_12px_rgba(242,169,0,0.28)]" />
-                    {CARD_CONFETTI.map((c, i) => (
-                        <span
-                            key={i}
-                            className="festive-confetti"
-                            style={{
-                                left: `${c.left}%`,
-                                width: `${c.size}px`,
-                                height: `${c.size}px`,
-                                backgroundColor: c.color,
-                                animationDuration: `${c.dur}s`,
-                                animationDelay: `${c.delay}s`,
-                            }}
-                        />
-                    ))}
-                </div>
-            )}
+            {/* Świąteczna/urodzinowa oprawa kafla (za plakietkami, nad zdjęciem) */}
+            <FestiveLayer theme={theme} />
 
             {/* Overlay niedostępności */}
             {isUnavailable && (
