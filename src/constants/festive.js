@@ -41,7 +41,7 @@ export const CONFETTI = [
 ];
 
 // Kawy świąteczne — po handle (stabilne) lub po nazwie.
-const FESTIVE_HANDLES = ['swiateczny-blend'];
+const FESTIVE_HANDLES = ['swiateczny-blend', 'kostaryka-1'];
 // Kawy urodzinowe — handle nieznany, rozpoznajemy po nazwie (jedyna "decaf").
 const BIRTHDAY_HANDLES = [];
 
