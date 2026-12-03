@@ -311,19 +311,26 @@ export function CoffeeDetail() {
                 {/* Breadcrumb */}
                 <ProductBreadcrumb coffeeName={coffee.name} />
 
-                {/* Main Content Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
-                    {/* Left Column - Gallery (relative: oprawa FestiveLayer nad galerią) */}
-                    <div className="relative">
-                        <ProductGallery
-                            images={coffee.images}
-                            coffeeName={coffee.name}
-                        />
-                        <FestiveLayer theme={theme} />
-                    </div>
+                {/* Sekcja produktu — oprawa (śnieg/konfetti) leci po CAŁEJ sekcji:
+                    nad zdjęciem (statyczne), ale pod treścią/przyciskami/opisem (z-10).
+                    `isolate` zamyka kontekst z-index, warstwa oprawy ma z-[5]. */}
+                <div className="relative isolate">
+                    {theme && (
+                        <FestiveLayer theme={theme} glow={false} className="z-[5]" repeat={4} />
+                    )}
 
-                    {/* Right Column - Product Info */}
-                    <div className="space-y-6">
+                    {/* Main Content Grid */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
+                        {/* Left Column - Gallery (statyczna → oprawa leci nad zdjęciem) */}
+                        <div>
+                            <ProductGallery
+                                images={coffee.images}
+                                coffeeName={coffee.name}
+                            />
+                        </div>
+
+                        {/* Right Column - Product Info (z-10 → oprawa chowa się za treścią) */}
+                        <div className="relative z-10 space-y-6">
                         {/* Title & Roast Type Badge */}
                         <div className="relative">
                             <h1 ref={titleRef} className="text-3xl lg:text-4xl text-white pr-16">
@@ -464,21 +471,22 @@ export function CoffeeDetail() {
                     </div>
                 </div>
 
-                {/* Description Section */}
-                {coffee.description && (
-                    <div className="mx-auto">
-                        <div className="p-6 lg:p-8 bg-primary-light">
-                            <h2 className="text-2xl text-white mb-4">
-                                Opis:
-                            </h2>
-                            <div className="prose prose-invert max-w-none">
-                                <p className="text-white/90 text-lg leading-relaxed whitespace-pre-line">
-                                    {coffee.description}
-                                </p>
+                    {/* Description Section (z-10 → oprawa chowa się za opisem) */}
+                    {coffee.description && (
+                        <div className="relative z-10 mx-auto">
+                            <div className="p-6 lg:p-8 bg-primary-light">
+                                <h2 className="text-2xl text-white mb-4">
+                                    Opis:
+                                </h2>
+                                <div className="prose prose-invert max-w-none">
+                                    <p className="text-white/90 text-lg leading-relaxed whitespace-pre-line">
+                                        {coffee.description}
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                )}
+                    )}
+                </div>
             </div>
         </PageLayout>
     );
