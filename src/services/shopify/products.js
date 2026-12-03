@@ -11,6 +11,7 @@ const PRODUCT_FRAGMENT = `
     title
     description
     availableForSale
+    createdAt
     tags
     images(first: 10) {
         edges {

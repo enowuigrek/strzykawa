@@ -28,6 +28,29 @@ function parseField(value, asArray = false) {
 }
 
 /**
+ * Ile dni od publikacji produkt jest oznaczany jako "nowość".
+ * UWAGA: łatwe do zmiany — zmień tę wartość, żeby wydłużyć/skrócić czas trwania naklejki NOWOŚĆ.
+ */
+const NEW_PRODUCT_DAYS = 30;
+
+/**
+ * Czy produkt jest "nowością" — UTWORZONY w Shopify krócej niż NEW_PRODUCT_DAYS dni temu.
+ * Używamy createdAt (data utworzenia produktu "od zera"), a NIE publishedAt:
+ * publishedAt resetuje się przy każdej ponownej publikacji, więc stara kawa
+ * znów pokazana w kanale sprzedaży fałszywie dostawałaby NOWOŚĆ.
+ * Działa automatycznie, bez ręcznego oznaczania produktu.
+ * @param {string} createdAt - Data utworzenia produktu w Shopify (ISO 8601)
+ * @returns {boolean}
+ */
+function computeIsNew(createdAt) {
+    if (!createdAt) return false;
+    const created = new Date(createdAt).getTime();
+    if (Number.isNaN(created)) return false;
+    const ageMs = Date.now() - created;
+    return ageMs >= 0 && ageMs < NEW_PRODUCT_DAYS * 24 * 60 * 60 * 1000;
+}
+
+/**
  * Safe nested object access
  */
 function safeGet(obj, path, defaultValue = null) {
@@ -121,6 +144,9 @@ export function mapProduct(shopifyProduct) {
 
         // Availability
         availableForSale: shopifyProduct.availableForSale || false,
+
+        // Nowość: auto-flaga na podstawie daty utworzenia (znika po NEW_PRODUCT_DAYS dniach)
+        isNew: computeIsNew(shopifyProduct.createdAt),
 
         // Tags
         tags: shopifyProduct.tags || [],

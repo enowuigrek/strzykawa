@@ -19,6 +19,10 @@ import Brand2025Kolumbia from '../assets/history/2025-opakowanie-kolumbia.jpg';
 import Brand2025Kawa     from '../assets/history/2025-opakowanie-z-kawa.jpg';
 import Brand2025Cupping  from '../assets/history/2025-cupping.jpg';
 import Brand2025Zespol   from '../assets/history/2025-zespol-palarnia.jpg';
+// 2026
+import Cafe2026Wnetrze  from '../assets/history/2026-nowy-lokal-wnetrze.jpg';
+import Cafe2026Ekspres  from '../assets/history/2026-nowy-lokal-ekspres.jpg';
+import Cafe2026Zespol   from '../assets/history/2026-zespol-szoste-urodziny.jpg';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { FaMapMarkerAlt, FaShoppingBag } from 'react-icons/fa';
 import { Button } from '../components/atoms/Button';
@@ -80,6 +84,12 @@ export function About() {
             title: "Nowy rozdział",
             content: "Zmieniamy branding opakowań i robimy pierwszy otwarty cupping w palarni.",
             images: [Brand2025Kolumbia, Brand2025Kawa, Brand2025Cupping, Brand2025Zespol]
+        },
+        {
+            year: "2026",
+            title: "Nowy etap rozwoju",
+            content: "Uruchomiliśmy sklep internetowy i w lipcu przenieśliśmy kawiarnię na ulicę Śląską 12, zyskując więcej przestrzeni i nowe możliwości.",
+            images: [Cafe2026Wnetrze, Cafe2026Ekspres, Cafe2026Zespol]
         }
     ];
 
