@@ -65,7 +65,9 @@ export function CoffeeCardContent({ coffee }) {
                                             {price.prefix}
                                         </span>
                                     )}
-                                    <span className="text-lg md:text-xl text-muted">
+                                    <span className={`text-lg md:text-xl ${
+                                        hasDiscount ? 'text-danger font-bold' : 'text-muted'
+                                    }`}>
                                         {price.value} zł
                                     </span>
                                 </>

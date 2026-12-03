@@ -56,7 +56,7 @@ export function TimelineSection({ year, title, content, images = [], index }) {
                             ? scrollAnimations[isEven ? 'flowRight' : 'flowLeft'].visible
                             : scrollAnimations[isEven ? 'flowRight' : 'flowLeft'].hidden
                     }`}>
-                        <div className="max-w-[500px] w-full mx-auto">
+                        <div className="w-full">
                             <ProductGallery
                                 images={images}
                                 coffeeName={`${year} - ${title}`}
