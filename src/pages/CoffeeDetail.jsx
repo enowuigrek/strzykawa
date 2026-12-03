@@ -316,7 +316,13 @@ export function CoffeeDetail() {
                     `isolate` zamyka kontekst z-index, warstwa oprawy ma z-[5]. */}
                 <div className="relative isolate">
                     {theme && (
-                        <FestiveLayer theme={theme} glow={false} className="z-[5]" repeat={4} />
+                        <FestiveLayer
+                            theme={theme}
+                            glow={false}
+                            className="z-[5]"
+                            repeat={4}
+                            durationScale={2.6}
+                        />
                     )}
 
                     {/* Main Content Grid */}

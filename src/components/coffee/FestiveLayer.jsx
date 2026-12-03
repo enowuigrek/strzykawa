@@ -15,8 +15,17 @@ import { SNOWFLAKES, CONFETTI } from '../../constants/festive';
  *        warstwa leci pod tekstem/przyciskami, więc niżej niż treść (np. 'z-[5]')
  * @param {number} [repeat=1] - ile razy powielić cząsteczki (większa sekcja = gęstszy
  *        efekt). Kafel: 1 (8 cząsteczek). Strona kawy: więcej, bo sekcja jest wysoka.
+ * @param {number} [durationScale=1] - mnożnik czasu spadania. Animujemy `top` w % wysokości
+ *        rodzica, więc w wysokiej sekcji (strona kawy) ten sam czas = większa prędkość w px.
+ *        Zwiększ (>1), żeby spowolnić opad na wyższych kontenerach.
  */
-export function FestiveLayer({ theme, glow = true, className = 'z-[12]', repeat = 1 }) {
+export function FestiveLayer({
+    theme,
+    glow = true,
+    className = 'z-[12]',
+    repeat = 1,
+    durationScale = 1,
+}) {
     if (theme !== 'festive' && theme !== 'birthday') return null;
 
     const isFestive = theme === 'festive';
@@ -34,8 +43,8 @@ export function FestiveLayer({ theme, glow = true, className = 'z-[12]', repeat 
             particles.push({
                 ...p,
                 left: (p.left + r * 31) % 100,
-                delay: p.delay + r * 2.3,
-                dur: p.dur + r * 0.6,
+                delay: (p.delay + r * 2.3) * durationScale,
+                dur: (p.dur + r * 0.6) * durationScale,
             });
         });
     }
