@@ -128,16 +128,19 @@ html, body {
 
 /* ===== ŚWIĄTECZNY MOTYW (śnieg + poświata na kaflu) ===== */
 
+/* UWAGA: translateY w px (nie %). Procenty liczą się od wysokości samego
+   płatka (~4px), więc element ledwo drgał. Kafel ma h-64 = 256px, więc
+   spadek -12px → 272px przechodzi przez całą kartę. */
 @keyframes card-snow-fall {
-    0%   { transform: translateY(-15%) translateX(0); opacity: 0; }
+    0%   { transform: translateY(-12px) translateX(0); opacity: 0; }
     15%  { opacity: 1; }
-    100% { transform: translateY(115%) translateX(8px); opacity: 0.5; }
+    100% { transform: translateY(272px) translateX(8px); opacity: 0.5; }
 }
 
 @keyframes card-confetti-fall {
-    0%   { transform: translateY(-15%) rotate(0deg); opacity: 0; }
+    0%   { transform: translateY(-12px) rotate(0deg); opacity: 0; }
     15%  { opacity: 1; }
-    100% { transform: translateY(115%) rotate(220deg); opacity: 0.6; }
+    100% { transform: translateY(272px) rotate(220deg); opacity: 0.6; }
 }
 
 @keyframes festive-glow {
