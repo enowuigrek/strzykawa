@@ -157,7 +157,9 @@ html, body {
     background: #ffffff;
     pointer-events: none;
     will-change: top, transform, opacity;
-    animation: card-snow-fall linear infinite;
+    /* backwards: w czasie animation-delay element trzyma stan z 0% (niewidoczny,
+       nad krawędzią), a nie bazowy top:0 — bez „przyklejonych” płatków u góry. */
+    animation: card-snow-fall linear infinite backwards;
 }
 
 .festive-confetti {
@@ -166,7 +168,7 @@ html, body {
     border-radius: 1px;
     pointer-events: none;
     will-change: top, transform, opacity;
-    animation: card-confetti-fall linear infinite;
+    animation: card-confetti-fall linear infinite backwards;
 }
 
 .festive-glow {
